@@ -1,0 +1,44 @@
+VoltGuard-X100 Active Grounding & Surge Protection Unit
+Official Technical Manual and Safety Operations Guide
+Model Revision: v4.2
+Classification: Proprietary / Field Engineering Reference
+Section 1: Product Overview & Core Specifications
+The VoltGuard-X100 is an active electronic safety device designed to monitor grounding integrity, absorb high-energy voltage surges, and automatically isolate downstream connected circuits in the event of phase instability or grounding degradation. It is widely installed in mainboards servicing sensitive industrial computing hardware and laboratory electronics.
+Key Electrical Parameters:
+Maximum Nominal Voltage: 440V AC (Phase-to-Phase) / 230V AC (Phase-to-Neutral).
+Trip Response Interval: Under 12 milliseconds (12ms) upon fault detection.
+Surge Absorption Rating: 14,000 Joules max.
+Ground Resistance Threshold: Trigger warning if ground loop resistance exceeds 5 Ohms (
+Ω
+Ω
+).
+Operational Temperature Range: -10°C to +55°C.
+Section 2: Critical Safety Protocols
+Field operators and maintenance engineers must strictly adhere to the following safety instructions. Failure to do so can result in serious injury or equipment damage.
+De-energize Before Touch: Never attempt to touch, open, or service the VoltGuard-X100 terminal wiring without verifying that the main supply circuit breaker is locked out and tagged out (LOTO).
+Required Protective Wear: Operators must wear Class-0 rated electrical safety gloves (insulated up to 1000V) and rubber-soled electrostatic-discharge (ESD) boots during terminal operations.
+Active Charge Warnings: Even after main power isolation, the internal surge-suppression capacitor bank holds a high-voltage charge for up to 60 seconds. Wait at least 1 minute after complete power isolation before touching internal wiring components.
+Section 3: Diagnostic LED Indicator Reference
+The front-facing bezel of the VoltGuard-X100 features four indicator lights to communicate system health.
+Solid Green (System Ready): Ground loop is secure, voltage is stable, and active protection is online.
+Slow Flashing Amber / 1 Hz (Ground Alert): Ground loop resistance has exceeded the 5 Ohm limit. The unit remains online but warning logs have been recorded.
+Rapid Blinking Red / 5 Hz (Critical Trip): High-voltage surge event or severe phase mismatch detected. The system has automatically isolated downstream electronics.
+No LED Output (Inoperative): Indicates a complete loss of source utility power or a ruptured internal thermal fuse.
+Section 4: Testing & Manual Reset Procedure
+Following a critical trip or safety-isolated event (indicated by rapid blinking red LEDs), the VoltGuard-X100 must be manually verified and reset to restore normal service.
+Action Steps:
+Verify that the downstream electrical fault (short circuit, overload, or grounding gap) has been resolved.
+Inspect the unit's side thermal venting ports. If black soot, heat deformation, or a burnt smell is detected, do not reset; initiate an emergency unit replacement.
+Locate the physical reset toggle switch on the lower chassis.
+Move the switch to the OFF position.
+Wait exactly 10 seconds to allow the internal microprocessor to complete its hardware self-test loop.
+Toggle the switch back to the ON position.
+Verify that the indicator LED returns to a Solid Green state.
+Section 5: Troubleshooting Flowcharts
+Symptom: Unit remains in Ground Alert (Flashing Amber) after a reboot.
+Solution: Inspect the primary copper grounding rod connection externally. Clean any rust, oxidation, or debris from the grounding clamp. Re-tighten the ground clamp screw to a torque rating of 2.5 Nm.
+Symptom: Unit fails to power on (No LED output) despite grid power being restored.
+Solution: The internal modular thermal fuse (Model TF-250V) has likely ruptured during surge mitigation. The fuse block must be extracted and replaced by a certified high-voltage technician.
+Section 6: Support, Maintenance & Contacts
+Standard Field Inquiries: For replacement parts, installation brackets, or non-emergency queries, contact our general technical desk at support@voltguard-safety.com.
+Urgent Safety Escort & Bypass Clearances: If a device is constantly tripping and requires urgent remote diagnostic bypass permission, contact the supervisor division at safety-team@voltguard-safety.com. Only authorized field supervisors are permitted to request override parameters.
