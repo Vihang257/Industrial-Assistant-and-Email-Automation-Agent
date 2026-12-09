@@ -124,19 +124,3 @@ async function askChatbot(userMessage, sessionID) {
 ```
 
 ---
-
-## 5. LLM API Key Rotation Setup (Rate Limit Failover)
-To handle high-volume user traffic and prevent service outages, the backend supports automatic API key rotation [1.1.2, 2.1.2]. If a key is rate-limited (HTTP 429) or times out, the backend instantly swaps to the next key without breaking the user's active session [1.1.2, 2.1.2].
-Where and How to Configure This:
-Open your .env file.
-Instead of defining a single LLM_API_KEY, use the LLM_API_KEYS parameter [1.1.2].
-Supply your keys as a comma-separated list [1.1.1]. Ensure there are no spaces or quotes around the keys [1.1.1]:
-code
-# --- ROTATING API KEYS (Provide multiple keys separated by commas) ---
-LLM_API_KEYS=gsk_3x98aB1...,gsk_9y27vC4...,gsk_1a55uD9...
-
-# --- BACKWARD COMPATIBILITY FALLBACK (Used only if LLM_API_KEYS is left blank) ---
-LLM_API_KEY=gsk_your_primary_key_here
-💡 Developer Notes:
-The backend's LLMClient monitors status codes. On any 429 (Too Many Requests), 401/403 (Auth Blocks), or connection timeout, it increments its key index, prints a failover warning in the terminal, and retries your request with the next key [1.1.2, 2.1.2].
-For the rotation to successfully bypass rate limits, the keys must belong to different accounts (as rate limits are tracked per account, not per key) [2.1.2].
